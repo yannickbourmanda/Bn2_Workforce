@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding Details — BN2 Workforce</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bn2-yellow': '#FACC15',
+        'on-bn2-yellow': '#0F172A',
+        'bn2-yellow-400': '#FDE047',
+        'bn2-yellow-300': '#FEF08A',
+        'bn2-yellow-200': '#FEF9C3',
+        'bn2-yellow-100': '#FEFCE8',
+        'bn2-yellow-container': '#FEF9C3',
+        'on-bn2-yellow-container': '#0F172A',
+        'bn2-blue': '#4A7BA0',
+        'on-bn2-blue': '#FFFFFF',
+        'bn2-blue-400': '#648FB1',
+        'bn2-blue-300': '#87ACC8',
+        'bn2-blue-200': '#B0CBE0',
+        'bn2-blue-100': '#D9E7F2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'light-primary': '#0F172A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E293B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4A7BA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E7F2',
+        'light-on-secondary-container': '#0F172A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+        'space-14': '56px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Sidebar Navigation -->
+    <aside id="app-sidebar" class="w-[260px] shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-space-6 border-b border-light-outline-variant flex items-center gap-space-3 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#0F172A"></rect>
+            <path d="M10 19L15 14C16.6569 12.3431 19.3431 12.3431 21 14C22.6569 15.6569 22.6569 18.3431 21 20L18 23" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M22 13L17 18C15.3431 19.6569 12.6569 19.6569 11 18C9.34315 16.3431 9.34315 13.6569 11 12L14 9" stroke="#4A7BA0" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight leading-none">BN2 WORKFORCE</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-none mt-space-1">BN2 SMART GROUP</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-space-4 flex flex-col gap-space-4">
+          <details open class="group">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-on-surface-variant hover:text-light-on-surface rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Lifecycle &amp; HR</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li><a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span data-design-text-token="body-md" class="font-body text-body-md">Overview</span></a></li>
+              <li><a href="../employee-directory/EmployeeDirectory.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span><span data-design-text-token="body-md" class="font-body text-body-md">Employees</span></a></li>
+              <li>
+                <a href="../onboarding-management/OnboardingManagement.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded bg-bn2-yellow-container text-on-bn2-yellow-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">how_to_reg</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Onboarding</span>
+                </a>
+              </li>
+              <li><a href="../offboarding-management/OffboardingManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person_remove</span><span data-design-text-token="body-md" class="font-body text-body-md">Offboarding</span></a></li>
+              <li><a href="../asset-management/AssetManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">devices</span><span data-design-text-token="body-md" class="font-body text-body-md">Assets</span></a></li>
+              <li><a href="../identity-access/IdentityAccessManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span><span data-design-text-token="body-md" class="font-body text-body-md">Identity &amp; Access</span></a></li>
+            </ul>
+          </details>
+        </nav>
+      </div>
+
+      <div class="p-space-4 border-t border-light-outline-variant">
+        <div class="flex items-center gap-space-3 px-space-2 py-space-2 rounded bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEgod9w5GaGrT4NyWLcFqzH8CwB6VbW1SeeI-KyzzqilpGD05Na7iNDghzWY7BPPyd3Qp_epGDRAItbe7I4N4XKhSIR0eY7lYC4rBH2pRj6NgAf3Iw91-X4V7Pk5XEv_S5TFnRG3MnN9hKCJmasUNOIrGVyjHRq1Vpxwh8qtrAJyfHbB5tpGte2A94MiweOYxDtrnF4qLRukL1ktLPudISV4qqpB4lZixTiCF3BlmM2zStEB_t" alt="Claire Dubois" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Claire Dubois</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">HR Director</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-space-6 flex items-center justify-between gap-space-4 sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-space-2 text-body-sm min-w-0">
+          <a href="../onboarding-management/OnboardingManagement.html" class="inline-flex items-center gap-space-1 text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-space-1">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            <span>Back to Onboarding</span>
+          </a>
+          <span class="material-symbols-outlined text-body-md text-light-outline shrink-0" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-md text-light-on-surface truncate">Tariq Alami (BN2-0102)</span>
+        </nav>
+        <div class="flex items-center gap-space-3 shrink-0">
+          <span class="px-space-3 py-space-1 rounded-full bg-bn2-yellow-container text-on-bn2-yellow-container text-label-sm whitespace-nowrap">In Progress · Day 5</span>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEgod9w5GaGrT4NyWLcFqzH8CwB6VbW1SeeI-KyzzqilpGD05Na7iNDghzWY7BPPyd3Qp_epGDRAItbe7I4N4XKhSIR0eY7lYC4rBH2pRj6NgAf3Iw91-X4V7Pk5XEv_S5TFnRG3MnN9hKCJmasUNOIrGVyjHRq1Vpxwh8qtrAJyfHbB5tpGte2A94MiweOYxDtrnF4qLRukL1ktLPudISV4qqpB4lZixTiCF3BlmM2zStEB_t" alt="Claire Dubois" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+        </div>
+      </header>
+
+      <main class="flex-1 p-space-6 lg:p-space-8 flex flex-col gap-space-6 max-w-[1440px] w-full mx-auto">
+        <!-- Candidate / New Hire Header Card -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-space-6">
+          <div class="flex items-start sm:items-center gap-space-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzBBYxlVZgnYtql-hSO1BvKt5y24Wh3kuDONGTnn6yY3t_Rk_t6q8ao2IIxeeFBYZGxp9nMA-NnAbCF_n1iDloWRYWnC7L-CmjXBciT11eneTTR2FBCkm3WIOt0abnxhPpGsnyAJM3Kls-ol-gl5Fh-4mpun73ro2FuKdnmEA6YoMXL-RPNXNfv4z0Sf0KNfoJ3M34LwaZcuuV0L9ZZgDgGvLqW04KvuUDHhmp_rbXhEC-Vuk" alt="Tariq Alami" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-space-1">
+              <div class="flex flex-wrap items-center gap-space-2">
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-headline-md text-light-on-surface">Tariq Alami</h1>
+                <span class="px-space-2 py-space-1 rounded bg-light-surface-container-low text-light-on-surface-variant text-label-sm font-mono">BN2-0102</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Full-stack Engineer · Engineering · Morocco Hub (Hybrid)</p>
+              <div class="flex flex-wrap items-center gap-space-4 text-body-sm text-light-on-surface-variant mt-space-1">
+                <span>Start date: <strong class="text-light-on-surface font-medium">12 Jan 2026</strong></span>
+                <span>Mentor: <strong class="text-light-on-surface font-medium">Youssef El Mansouri</strong></span>
+                <span>Contract: <strong class="text-light-on-surface font-medium">Permanent (CDI)</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-space-3 shrink-0">
+            <a href="../employee-profile/EmployeeProfile.html" class="inline-flex items-center justify-center gap-space-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-space-5 py-space-2 hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span>View profile</span>
+            </a>
+            <button type="button" class="inline-flex items-center justify-center gap-space-2 rounded-full bg-bn2-yellow text-on-bn2-yellow px-space-6 py-space-2 hover:bg-bn2-yellow-400 font-label text-label-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+              <span>Complete onboarding</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Overall Progress Bar -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col gap-space-3">
+          <div class="flex flex-wrap items-center justify-between gap-space-2">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">Onboarding Completion</h2>
+              <p class="text-body-sm text-light-on-surface-variant">7 of 10 mandatory tasks verified across HR, IT, and Engineering.</p>
+            </div>
+            <span class="font-headline text-headline-sm text-light-on-surface tabular-nums">70%</span>
+          </div>
+          <div class="w-full h-2.5 bg-light-surface-container-low rounded-full overflow-hidden" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Onboarding progress">
+            <div class="h-full bg-bn2-yellow rounded-full" style="width: 70%;"></div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-space-6">
+          <!-- Left 2 Columns: 10-Step Onboarding Checklist -->
+          <section class="xl:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto shadow-sm">
+            <div class="px-space-6 py-space-4 border-b border-light-outline-variant flex items-center justify-between gap-space-4">
+              <h2 class="font-title text-title-md text-light-on-surface">10-Step Onboarding Checklist</h2>
+              <span class="text-body-sm text-light-on-surface-variant whitespace-nowrap">Target: 26 Jan 2026</span>
+            </div>
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Step</th>
+                  <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Owner</th>
+                  <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Due</th>
+                  <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Status</th>
+                  <th scope="col" class="px-space-4 py-space-3 text-right text-label-md text-light-on-surface-variant">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant text-body-sm">
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">1. Signed employment contract &amp; NDA</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">HR · Claire Dubois</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">08 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Verified</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><a href="../document-details/DocumentDetails.html" class="text-label-md text-light-primary hover:underline whitespace-nowrap">View PDF</a></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">2. National ID &amp; tax residency verification</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">HR · Sofia Martinez</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">10 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Verified</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><span class="text-light-on-surface-variant">Archived</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">3. Google Workspace &amp; SSO account creation</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">IT · Karim Benjelloun</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">11 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Provisioned</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><a href="../identity-access/IdentityAccessManagement.html" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Inspect SSO</a></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">4. MacBook Pro M3 &amp; YubiKey dispatch</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">IT · Karim Benjelloun</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">12 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Delivered</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><a href="../asset-management/AssetManagement.html" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Asset #A-104</a></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">5. GitHub Enterprise &amp; staging cluster RBAC</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">Eng · Youssef El Mansouri</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">13 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Active</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><span class="text-light-on-surface-variant">Granted</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">6. BN2 Academy security &amp; GDPR module</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">Employee · Tariq Alami</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">15 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Passed (96%)</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><span class="text-light-on-surface-variant">Certificate</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">7. Remote &amp; Hybrid Work Policy acknowledgment</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">Employee · Tariq Alami</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">15 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Signed</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><a href="../document-details/DocumentDetails.html" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Policy v3.2</a></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">8. First sprint architecture walkthrough</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">Eng · Youssef El Mansouri</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">19 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-bn2-yellow-container text-on-bn2-yellow-container text-label-sm whitespace-nowrap">Scheduled</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><button type="button" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Mark done</button></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">9. Benefits &amp; health insurance enrollment</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">HR · Sofia Martinez</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">22 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-warning-container text-on-warning-container text-label-sm whitespace-nowrap">Awaiting form</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><button type="button" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Send reminder</button></td>
+                </tr>
+                <tr class="hover:bg-light-surface">
+                  <td class="px-space-4 py-space-3 font-medium text-light-on-surface">10. 30-day probation check-in scheduled</td>
+                  <td class="px-space-4 py-space-3 text-light-on-surface-variant">HR · Claire Dubois</td>
+                  <td class="px-space-4 py-space-3 tabular-nums">26 Jan</td>
+                  <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm whitespace-nowrap">Pending</span></td>
+                  <td class="px-space-4 py-space-3 text-right"><button type="button" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Schedule</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Right Column: IT Provisioning & Document Verification -->
+          <aside class="flex flex-col gap-space-6">
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col gap-space-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-light-on-surface">IT &amp; Access Provisioning</h2>
+                <a href="../identity-access/IdentityAccessManagement.html" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Manage</a>
+              </div>
+              <ul class="flex flex-col gap-space-3 text-body-sm">
+                <li class="flex items-center justify-between py-space-2 border-b border-light-outline-variant">
+                  <span class="text-light-on-surface">Google Workspace</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Active</span>
+                </li>
+                <li class="flex items-center justify-between py-space-2 border-b border-light-outline-variant">
+                  <span class="text-light-on-surface">Okta SSO + MFA</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Enrolled</span>
+                </li>
+                <li class="flex items-center justify-between py-space-2 border-b border-light-outline-variant">
+                  <span class="text-light-on-surface">GitHub Enterprise</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Active</span>
+                </li>
+                <li class="flex items-center justify-between py-space-2">
+                  <span class="text-light-on-surface">Production VPN</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm whitespace-nowrap">Not required</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col gap-space-4">
+              <h2 class="font-title text-title-md text-light-on-surface">Assigned Hardware</h2>
+              <div class="flex flex-col gap-space-3 text-body-sm">
+                <div class="p-space-3 rounded bg-light-surface-container-low flex items-center justify-between gap-space-2">
+                  <div>
+                    <p class="font-medium text-light-on-surface">MacBook Pro 14&#34; M3 Pro</p>
+                    <p class="text-light-on-surface-variant">Serial: C02ZN4MD · Asset #A-104</p>
+                  </div>
+                  <span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap shrink-0">Signed</span>
+                </div>
+                <div class="p-space-3 rounded bg-light-surface-container-low flex items-center justify-between gap-space-2">
+                  <div>
+                    <p class="font-medium text-light-on-surface">YubiKey 5C NFC</p>
+                    <p class="text-light-on-surface-variant">Key ID: YK-98412</p>
+                  </div>
+                  <span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap shrink-0">Active</span>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

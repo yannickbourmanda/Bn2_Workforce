@@ -1,0 +1,40 @@
+from django.urls import path
+
+from .views import (
+    LoginView,
+    LogoutView,
+    MeView,
+    PasswordChangeView,
+    PasswordResetView,
+    PasswordResetValidateView,
+    PasswordResetConfirmView,
+    AvatarView,
+    InvitationAcceptView,
+    InvitationIssueView,
+    PreferenceView,
+    RoleListView,
+    UserListView,
+    UserActivationView,
+    UserRoleAssignmentView,
+    csrf,
+)
+
+urlpatterns = [
+    path("csrf", csrf, name="csrf"),
+    path("login", LoginView.as_view(), name="login"),
+    path("logout", LogoutView.as_view(), name="logout"),
+    path("me", MeView.as_view(), name="me"),
+    path("avatar", AvatarView.as_view(), name="avatar"),
+    path("users/<int:pk>/avatar", AvatarView.as_view(), name="user-avatar"),
+    path("users/<int:pk>/invitation", InvitationIssueView.as_view(), name="user-invitation"),
+    path("invitations/accept", InvitationAcceptView.as_view(), name="invitation-accept"),
+    path("password/change", PasswordChangeView.as_view(), name="password-change"),
+    path("password/reset", PasswordResetView.as_view(), name="password-reset"),
+    path("password/reset/validate", PasswordResetValidateView.as_view(), name="password-reset-validate"),
+    path("password/reset/confirm", PasswordResetConfirmView.as_view(), name="password-reset-confirm"),
+    path("preferences", PreferenceView.as_view(), name="preferences"),
+    path("users", UserListView.as_view(), name="users"),
+    path("users/<int:pk>/role", UserRoleAssignmentView.as_view(), name="user-role"),
+    path("users/<int:pk>/activation", UserActivationView.as_view(), name="user-activation"),
+    path("roles", RoleListView.as_view(), name="roles"),
+]

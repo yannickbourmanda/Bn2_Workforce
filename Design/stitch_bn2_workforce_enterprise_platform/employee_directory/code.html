@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Directory — BN2 Workforce</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bn2-yellow': '#FACC15',
+        'on-bn2-yellow': '#0F172A',
+        'bn2-yellow-400': '#FDE047',
+        'bn2-yellow-300': '#FEF08A',
+        'bn2-yellow-200': '#FEF9C3',
+        'bn2-yellow-100': '#FEFCE8',
+        'bn2-yellow-container': '#FEF9C3',
+        'on-bn2-yellow-container': '#0F172A',
+        'bn2-blue': '#4A7BA0',
+        'on-bn2-blue': '#FFFFFF',
+        'bn2-blue-400': '#648FB1',
+        'bn2-blue-300': '#87ACC8',
+        'bn2-blue-200': '#B0CBE0',
+        'bn2-blue-100': '#D9E7F2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'light-primary': '#0F172A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E293B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4A7BA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E7F2',
+        'light-on-secondary-container': '#0F172A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+        'space-14': '56px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Sidebar Navigation (identical shell) -->
+    <aside id="app-sidebar" class="w-[260px] shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-space-6 border-b border-light-outline-variant flex items-center gap-space-3 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#0F172A"></rect>
+            <path d="M10 19L15 14C16.6569 12.3431 19.3431 12.3431 21 14C22.6569 15.6569 22.6569 18.3431 21 20L18 23" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M22 13L17 18C15.3431 19.6569 12.6569 19.6569 11 18C9.34315 16.3431 9.34315 13.6569 11 12L14 9" stroke="#4A7BA0" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight leading-none">BN2 WORKFORCE</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline leading-none mt-space-1">BN2 SMART GROUP</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-space-4 flex flex-col gap-space-4">
+          <details open class="group">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Main</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li>
+                <a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+                </a>
+              </li>
+              <li>
+                <a href="../employee-workspace/EmployeeWorkspace.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">work_outline</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">My Workspace</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center justify-between px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                  <span class="flex items-center gap-space-3">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Notifications</span>
+                  </span>
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-space-2 rounded-full bg-bn2-yellow text-on-bn2-yellow tabular-nums">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </details>
+
+          <details open class="group border-t border-light-outline-variant pt-space-3">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">People Management</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li>
+                <a href="EmployeeDirectory.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded bg-bn2-yellow-container text-on-bn2-yellow-container">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Employees</span>
+                </a>
+              </li>
+              <li><a href="EmployeeDirectory.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span><span data-design-text-token="body-md" class="font-body text-body-md">Interns</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span><span data-design-text-token="body-md" class="font-body text-body-md">Departments</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span><span data-design-text-token="body-md" class="font-body text-body-md">Org Structure</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person_search</span><span data-design-text-token="body-md" class="font-body text-body-md">Recruitment</span></a></li>
+            </ul>
+          </details>
+
+          <details open class="group border-t border-light-outline-variant pt-space-3">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Employee Lifecycle</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li><a href="../onboarding-management/OnboardingManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span><span data-design-text-token="body-md" class="font-body text-body-md">Onboarding</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person_remove</span><span data-design-text-token="body-md" class="font-body text-body-md">Offboarding</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_shared</span><span data-design-text-token="body-md" class="font-body text-body-md">Employee Documents</span></a></li>
+            </ul>
+          </details>
+
+          <details class="group border-t border-light-outline-variant pt-space-3">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Operations</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span><span data-design-text-token="body-md" class="font-body text-body-md">Tasks &amp; Assignments</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span><span data-design-text-token="body-md" class="font-body text-body-md">Daily Reports</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span><span data-design-text-token="body-md" class="font-body text-body-md">Attendance &amp; Timesheets</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span><span data-design-text-token="body-md" class="font-body text-body-md">Leave Management</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">rate_review</span><span data-design-text-token="body-md" class="font-body text-body-md">Performance Reviews</span></a></li>
+            </ul>
+          </details>
+
+          <details class="group border-t border-light-outline-variant pt-space-3">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Resources</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span><span data-design-text-token="body-md" class="font-body text-body-md">Document Library</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span><span data-design-text-token="body-md" class="font-body text-body-md">Company Assets</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">devices</span><span data-design-text-token="body-md" class="font-body text-body-md">Equipment Allocation</span></a></li>
+            </ul>
+          </details>
+
+          <details class="group border-t border-light-outline-variant pt-space-3">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Security &amp; Admin</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span><span data-design-text-token="body-md" class="font-body text-body-md">Identity &amp; Access</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span><span data-design-text-token="body-md" class="font-body text-body-md">Audit Logs</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_person</span><span data-design-text-token="body-md" class="font-body text-body-md">User Permissions</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span><span data-design-text-token="body-md" class="font-body text-body-md">System Settings</span></a></li>
+            </ul>
+          </details>
+
+          <details class="group border-t border-light-outline-variant pt-space-3">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-outline hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Analytics</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span><span data-design-text-token="body-md" class="font-body text-body-md">Workforce Analytics</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span><span data-design-text-token="body-md" class="font-body text-body-md">Attendance Analytics</span></a></li>
+              <li><a href="#" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span><span data-design-text-token="body-md" class="font-body text-body-md">Performance Analytics</span></a></li>
+            </ul>
+          </details>
+        </nav>
+      </div>
+
+      <div class="p-space-4 border-t border-light-outline-variant">
+        <div class="flex items-center gap-space-3 px-space-2 py-space-2 rounded bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEgod9w5GaGrT4NyWLcFqzH8CwB6VbW1SeeI-KyzzqilpGD05Na7iNDghzWY7BPPyd3Qp_epGDRAItbe7I4N4XKhSIR0eY7lYC4rBH2pRj6NgAf3Iw91-X4V7Pk5XEv_S5TFnRG3MnN9hKCJmasUNOIrGVyjHRq1Vpxwh8qtrAJyfHbB5tpGte2A94MiweOYxDtrnF4qLRukL1ktLPudISV4qqpB4lZixTiCF3BlmM2zStEB_t" alt="Claire Dubois" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Claire Dubois</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Super Admin · HR Dir.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-space-6 flex items-center justify-between gap-space-4 sticky top-0 z-20">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-space-2 text-body-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">People Management</span>
+            <span class="material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Employee Directory</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-space-3">
+          <div class="relative hidden md:flex items-center w-64">
+            <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search employees, IDs, docs..." class="w-full rounded-full bg-light-surface border border-light-outline-variant pl-space-10 pr-space-4 py-space-2 text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-bn2-blue-100 focus:outline-none">
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Super Admin</span>
+          </span>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-bn2-yellow"></span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEgod9w5GaGrT4NyWLcFqzH8CwB6VbW1SeeI-KyzzqilpGD05Na7iNDghzWY7BPPyd3Qp_epGDRAItbe7I4N4XKhSIR0eY7lYC4rBH2pRj6NgAf3Iw91-X4V7Pk5XEv_S5TFnRG3MnN9hKCJmasUNOIrGVyjHRq1Vpxwh8qtrAJyfHbB5tpGte2A94MiweOYxDtrnF4qLRukL1ktLPudISV4qqpB4lZixTiCF3BlmM2zStEB_t" alt="Claire Dubois" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+        </div>
+      </header>
+
+      <main class="flex-1 p-space-6 lg:p-space-8 flex flex-col gap-space-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- Header & Actions -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface">Employee Directory</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">104 active records across France, Morocco, Spain, and the United Kingdom.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-space-3">
+            <button data-component-id="button-blue" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-space-2 rounded-full bg-light-secondary text-light-on-secondary px-space-6 py-space-3 hover:bg-bn2-blue-400 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export CSV</span>
+            </button>
+            <a href="../onboarding-management/OnboardingManagement.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-space-2 rounded-full bg-bn2-yellow text-on-bn2-yellow px-space-6 py-space-3 hover:bg-bn2-yellow-400 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add employee</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Search, Filters & View Switcher -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-space-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-3 flex-1">
+            <div class="relative flex items-center sm:col-span-2 lg:col-span-1">
+              <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="dir-search" type="search" placeholder="Name, ID, or role..." class="w-full rounded bg-light-surface border border-light-outline-variant pl-space-10 pr-space-3 py-space-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <select aria-label="Filter by department" class="rounded bg-light-surface border border-light-outline-variant px-space-3 py-space-2 text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value>All departments</option>
+              <option>Engineering</option>
+              <option>Product &amp; Design</option>
+              <option>Operations</option>
+              <option>Sales &amp; Growth</option>
+              <option>HR &amp; Admin</option>
+            </select>
+            <select aria-label="Filter by country" class="rounded bg-light-surface border border-light-outline-variant px-space-3 py-space-2 text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value>All countries</option>
+              <option>France</option>
+              <option>Morocco</option>
+              <option>Spain</option>
+              <option>United Kingdom</option>
+            </select>
+            <select aria-label="Filter by employment status" class="rounded bg-light-surface border border-light-outline-variant px-space-3 py-space-2 text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value>All statuses</option>
+              <option>Active</option>
+              <option>Onboarding</option>
+              <option>On leave</option>
+              <option>Offboarding</option>
+            </select>
+            <select aria-label="Filter by employment type" class="rounded bg-light-surface border border-light-outline-variant px-space-3 py-space-2 text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value>All types</option>
+              <option>Full-time</option>
+              <option>Intern</option>
+              <option>Contractor</option>
+            </select>
+          </div>
+
+          <!-- View Switcher (Table / Grid) -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" aria-label="Directory views" class="inline-flex items-center gap-space-1 bg-light-surface-container-low p-space-1 rounded shrink-0 self-start lg:self-auto">
+            <button role="tab" id="btn-view-table" aria-selected="true" aria-controls="panel-table" type="button" onclick="switchDirectoryView(&#39;table&#39;)" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">table_rows</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Table</span>
+            </button>
+            <button role="tab" id="btn-view-grid" aria-selected="false" aria-controls="panel-grid" type="button" onclick="switchDirectoryView(&#39;grid&#39;)" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">grid_view</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Grid</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Table View Panel -->
+        <section id="panel-table" role="tabpanel" aria-labelledby="btn-view-table">
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Employee</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">ID</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Job title</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Department</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Country</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Type</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Joining date</span></th>
+                    <th scope="col" class="px-space-2 py-space-3 text-right text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface transition-colors duration-state-change">
+                    <td class="px-space-2 py-space-3">
+                      <a href="../employee-profile/EmployeeProfile.html" class="flex items-center gap-space-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzGnU2WObk2FSyqpYDuVoH7oLBnMbQExgZK-JcSV1uYYKxrgft3uBFN6CGcu9MI70RGQAsY-dJjUkZlMZqtow6uEQYDjlHRdl0aUGYQAUsCA4wmJF5zMqsSfjG64jlopUWQp5R_ZTjyfoLu-eUc_YPTPGXHxtciwRUCIiPpc5k2iGW9W-RCDeQMU35212hfk77iNE8eWLJA8hVJJYT66jSXevUp5jA-J2ePm7t2cFnUzljTh8" alt="Amira Benali" class="w-9 h-9 rounded-full object-cover shrink-0">
+                        <div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Amira Benali</p>
+                          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">amira.benali@bn2smart.com</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">BN2-0018</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Senior Product Designer</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Product &amp; Design</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">France · Hybrid</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Full-time</span></td>
+                    <td class="px-space-2 py-space-3">
+                      <span class="inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">12 Jan 2023</span></td>
+                    <td class="px-space-2 py-space-3 text-right">
+                      <a href="../employee-profile/EmployeeProfile.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">View profile</a>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface transition-colors duration-state-change">
+                    <td class="px-space-2 py-space-3">
+                      <a href="../employee-profile/EmployeeProfile.html" class="flex items-center gap-space-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXE1hYRNN32CP0wFzuinEKqzhKKKGECLH8o8MGswnRj602XmS41anNIBmdsSzpr8quk01dN_hQjCpYXs3nBJoimoPO19qGl8sWiW0A6due1sWrMnTHlRoEYF-WF119YLeo8J-VBFl7bRfBOZM6HkuronzcUwK-uDcDtfKP2ML3pF38v2OQjChIpqdh64R6hqGXlLDQhZKa6Q8VQ30tIV8LbJejvuYhTKwC8nIKFhvhB3TWPSLYoQ9y" alt="Youssef El Mansouri" class="w-9 h-9 rounded-full object-cover shrink-0">
+                        <div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Youssef El Mansouri</p>
+                          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">youssef.m@bn2smart.com</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">BN2-0042</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Lead Platform Engineer</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Engineering</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Morocco · Office</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Full-time</span></td>
+                    <td class="px-space-2 py-space-3">
+                      <span class="inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">14 Mar 2024</span></td>
+                    <td class="px-space-2 py-space-3 text-right">
+                      <a href="../employee-profile/EmployeeProfile.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">View profile</a>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface transition-colors duration-state-change">
+                    <td class="px-space-2 py-space-3">
+                      <a href="../employee-profile/EmployeeProfile.html" class="flex items-center gap-space-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBN0PTPTyG5YCUkU4ZRaiCJ-nbvQUPoP2TbhYqt_bHYVeAX4Nc09i-YBiWHjW-dVGSRiIPbBJHp9JhdEWn-12dRCRT25DvJ62cXhMAN5Mhqdevdzj98mSejgOSQpFzTD2eGM87whFQNm61tWw8a6Kr4rCN5OH7iq3-852g-dD3AnI9pNf9DVbkl83xMwJMAKmElbiGKCo5Mb6or0MZ6z4EGSpQWcHsAd8gD92DUF39pDPmgHeI8" alt="Sofia Martinez" class="w-9 h-9 rounded-full object-cover shrink-0">
+                        <div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Sofia Martinez</p>
+                          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">sofia.martinez@bn2smart.com</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">BN2-0067</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">People Operations Partner</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">HR &amp; Admin</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Spain · Remote</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Full-time</span></td>
+                    <td class="px-space-2 py-space-3">
+                      <span class="inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Active</span>
+                      </span>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">02 Sep 2024</span></td>
+                    <td class="px-space-2 py-space-3 text-right">
+                      <a href="../employee-profile/EmployeeProfile.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">View profile</a>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface transition-colors duration-state-change">
+                    <td class="px-space-2 py-space-3">
+                      <a href="../employee-profile/EmployeeProfile.html" class="flex items-center gap-space-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzBBYxlVZgnYtql-hSO1BvKt5y24Wh3kuDONGTnn6yY3t_Rk_t6q8ao2IIxeeFBYZGxp9nMA-NnAbCF_n1iDloWRYWnC7L-CmjXBciT11eneTTR2FBCkm3WIOt0abnxhPpGsnyAJM3Kls-ol-gl5Fh-4mpun73ro2FuKdnmEA6YoMXL-RPNXNfv4z0Sf0KNfoJ3M34LwaZcuuV0L9ZZgDgGvLqW04KvuUDHhmp_rbXhEC-Vuk" alt="Tariq Alami" class="w-9 h-9 rounded-full object-cover shrink-0">
+                        <div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Tariq Alami</p>
+                          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">tariq.alami@bn2smart.com</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">BN2-0102</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Full-Stack Developer Intern</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Engineering</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Morocco · Hybrid</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Intern</span></td>
+                    <td class="px-space-2 py-space-3">
+                      <span class="inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-full bg-bn2-blue-100 text-light-on-secondary-container">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Onboarding</span>
+                      </span>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">01 Dec 2026</span></td>
+                    <td class="px-space-2 py-space-3 text-right">
+                      <a href="../onboarding-management/OnboardingManagement.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">Track onboarding</a>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface transition-colors duration-state-change">
+                    <td class="px-space-2 py-space-3">
+                      <a href="../employee-profile/EmployeeProfile.html" class="flex items-center gap-space-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQtoNATxs4GHkKMPE9t0HiQ0eiRLqX6T5O0vgLdy-p1g0amLJpdH9L5JkOGyhSZV9ViR1IwORqD6JbWfBQM1aVnu8y5PY0xdAYZkZ18JncWRBY-JyC0lY98-M91agRz98XgYUpXHcJAazL5BF2ZcwDmz9x0TPaaq-pPhhUYlCHe6iXHJ3SMfnbGr3l4aYxinJYw_qfF7emnezkQG5u61SuXq57j-sTGEYTwOkGxzEG0hYta-4" alt="Lucas Moreau" class="w-9 h-9 rounded-full object-cover shrink-0">
+                        <div>
+                          <p data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Lucas Moreau</p>
+                          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">lucas.moreau@bn2smart.com</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">BN2-0031</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Enterprise Account Exec</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Sales &amp; Growth</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">France · Hybrid</span></td>
+                    <td class="px-space-2 py-space-3 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Full-time</span></td>
+                    <td class="px-space-2 py-space-3">
+                      <span class="inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-full bg-error-container text-on-error-container">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Offboarding</span>
+                      </span>
+                    </td>
+                    <td class="px-space-2 py-space-3 tabular-nums text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">19 Jun 2023</span></td>
+                    <td class="px-space-2 py-space-3 text-right">
+                      <a href="../employee-profile/EmployeeProfile.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">View profile</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div class="px-space-4 py-space-3 border-t border-light-outline-variant bg-light-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-space-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Showing 1–5 of 104 records</span>
+              <div class="flex items-center gap-space-1">
+                <button type="button" class="w-8 h-8 rounded flex items-center justify-center border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low" aria-label="Previous page">
+                  <span class="material-symbols-outlined text-body-lg">chevron_left</span>
+                </button>
+                <button type="button" class="w-8 h-8 rounded flex items-center justify-center bg-bn2-yellow text-on-bn2-yellow font-label text-label-md tabular-nums">1</button>
+                <button type="button" class="w-8 h-8 rounded flex items-center justify-center border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md tabular-nums">2</button>
+                <button type="button" class="w-8 h-8 rounded flex items-center justify-center border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md tabular-nums">3</button>
+                <span class="px-space-2 text-light-outline">...</span>
+                <button type="button" class="w-8 h-8 rounded flex items-center justify-center border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md tabular-nums">21</button>
+                <button type="button" class="w-8 h-8 rounded flex items-center justify-center border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low" aria-label="Next page">
+                  <span class="material-symbols-outlined text-body-lg">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grid View Panel (hidden by default) -->
+        <section id="panel-grid" role="tabpanel" aria-labelledby="btn-view-grid" hidden class="grid grid-cols-1 md:grid-cols-2 gap-space-4 items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col justify-between gap-space-4">
+            <header class="flex items-start justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzGnU2WObk2FSyqpYDuVoH7oLBnMbQExgZK-JcSV1uYYKxrgft3uBFN6CGcu9MI70RGQAsY-dJjUkZlMZqtow6uEQYDjlHRdl0aUGYQAUsCA4wmJF5zMqsSfjG64jlopUWQp5R_ZTjyfoLu-eUc_YPTPGXHxtciwRUCIiPpc5k2iGW9W-RCDeQMU35212hfk77iNE8eWLJA8hVJJYT66jSXevUp5jA-J2ePm7t2cFnUzljTh8" alt="Amira Benali" class="w-12 h-12 rounded-full object-cover">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Amira Benali</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Senior Product Designer</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-md" class="font-label text-label-md">Active</span></span>
+            </header>
+            <div class="grid grid-cols-2 gap-space-2 text-body-sm">
+              <div><span class="text-light-outline">ID:</span> <span class="tabular-nums text-light-on-surface">BN2-0018</span></div>
+              <div><span class="text-light-outline">Country:</span> <span class="text-light-on-surface">France</span></div>
+              <div><span class="text-light-outline">Dept:</span> <span class="text-light-on-surface">Product &amp; Design</span></div>
+              <div><span class="text-light-outline">Type:</span> <span class="text-light-on-surface">Full-time · Hybrid</span></div>
+            </div>
+            <footer class="pt-space-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline tabular-nums">Joined 12 Jan 2023</span>
+              <a href="../employee-profile/EmployeeProfile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:underline">View profile</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col justify-between gap-space-4">
+            <header class="flex items-start justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXE1hYRNN32CP0wFzuinEKqzhKKKGECLH8o8MGswnRj602XmS41anNIBmdsSzpr8quk01dN_hQjCpYXs3nBJoimoPO19qGl8sWiW0A6due1sWrMnTHlRoEYF-WF119YLeo8J-VBFl7bRfBOZM6HkuronzcUwK-uDcDtfKP2ML3pF38v2OQjChIpqdh64R6hqGXlLDQhZKa6Q8VQ30tIV8LbJejvuYhTKwC8nIKFhvhB3TWPSLYoQ9y" alt="Youssef El Mansouri" class="w-12 h-12 rounded-full object-cover">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Youssef El Mansouri</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lead Platform Engineer</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-md" class="font-label text-label-md">Active</span></span>
+            </header>
+            <div class="grid grid-cols-2 gap-space-2 text-body-sm">
+              <div><span class="text-light-outline">ID:</span> <span class="tabular-nums text-light-on-surface">BN2-0042</span></div>
+              <div><span class="text-light-outline">Country:</span> <span class="text-light-on-surface">Morocco</span></div>
+              <div><span class="text-light-outline">Dept:</span> <span class="text-light-on-surface">Engineering</span></div>
+              <div><span class="text-light-outline">Type:</span> <span class="text-light-on-surface">Full-time · Office</span></div>
+            </div>
+            <footer class="pt-space-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline tabular-nums">Joined 14 Mar 2024</span>
+              <a href="../employee-profile/EmployeeProfile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:underline">View profile</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col justify-between gap-space-4">
+            <header class="flex items-start justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzBBYxlVZgnYtql-hSO1BvKt5y24Wh3kuDONGTnn6yY3t_Rk_t6q8ao2IIxeeFBYZGxp9nMA-NnAbCF_n1iDloWRYWnC7L-CmjXBciT11eneTTR2FBCkm3WIOt0abnxhPpGsnyAJM3Kls-ol-gl5Fh-4mpun73ro2FuKdnmEA6YoMXL-RPNXNfv4z0Sf0KNfoJ3M34LwaZcuuV0L9ZZgDgGvLqW04KvuUDHhmp_rbXhEC-Vuk" alt="Tariq Alami" class="w-12 h-12 rounded-full object-cover">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tariq Alami</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Full-Stack Developer Intern</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-space-3 py-space-1 rounded-full bg-bn2-blue-100 text-light-on-secondary-container"><span data-design-text-token="label-md" class="font-label text-label-md">Onboarding</span></span>
+            </header>
+            <div class="grid grid-cols-2 gap-space-2 text-body-sm">
+              <div><span class="text-light-outline">ID:</span> <span class="tabular-nums text-light-on-surface">BN2-0102</span></div>
+              <div><span class="text-light-outline">Country:</span> <span class="text-light-on-surface">Morocco</span></div>
+              <div><span class="text-light-outline">Dept:</span> <span class="text-light-on-surface">Engineering</span></div>
+              <div><span class="text-light-outline">Type:</span> <span class="text-light-on-surface">Intern · Hybrid</span></div>
+            </div>
+            <footer class="pt-space-3 border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline tabular-nums">Joined 01 Dec 2026</span>
+              <a href="../onboarding-management/OnboardingManagement.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:underline">Track onboarding</a>
+            </footer>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchDirectoryView(view) {
+      const tableBtn = document.getElementById('btn-view-table');
+      const gridBtn = document.getElementById('btn-view-grid');
+      const tablePanel = document.getElementById('panel-table');
+      const gridPanel = document.getElementById('panel-grid');
+
+      if (view === 'table') {
+        tablePanel.hidden = false;
+        gridPanel.hidden = true;
+        tableBtn.setAttribute('aria-selected', 'true');
+        gridBtn.setAttribute('aria-selected', 'false');
+        tableBtn.className = 'inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm';
+        gridBtn.className = 'inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface';
+      } else {
+        tablePanel.hidden = true;
+        gridPanel.hidden = false;
+        tableBtn.setAttribute('aria-selected', 'false');
+        gridBtn.setAttribute('aria-selected', 'true');
+        gridBtn.className = 'inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm';
+        tableBtn.className = 'inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface';
+      }
+    }
+  </script>
+
+
+</body></html>

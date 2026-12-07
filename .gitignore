@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local PostgreSQL cluster
+.pgdata/
+
+# Django runtime
+media/
+staticfiles/
+*.log
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test and coverage
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+.playwright-cli/

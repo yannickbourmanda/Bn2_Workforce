@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offboarding Details — BN2 Workforce</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bn2-yellow': '#FACC15',
+        'on-bn2-yellow': '#0F172A',
+        'bn2-yellow-400': '#FDE047',
+        'bn2-yellow-300': '#FEF08A',
+        'bn2-yellow-200': '#FEF9C3',
+        'bn2-yellow-100': '#FEFCE8',
+        'bn2-yellow-container': '#FEF9C3',
+        'on-bn2-yellow-container': '#0F172A',
+        'bn2-blue': '#4A7BA0',
+        'on-bn2-blue': '#FFFFFF',
+        'bn2-blue-400': '#648FB1',
+        'bn2-blue-300': '#87ACC8',
+        'bn2-blue-200': '#B0CBE0',
+        'bn2-blue-100': '#D9E7F2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'light-primary': '#0F172A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E293B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4A7BA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E7F2',
+        'light-on-secondary-container': '#0F172A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+        'space-14': '56px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Sidebar Navigation -->
+    <aside id="app-sidebar" class="w-[260px] shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-space-6 border-b border-light-outline-variant flex items-center gap-space-3 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#0F172A"></rect>
+            <path d="M10 19L15 14C16.6569 12.3431 19.3431 12.3431 21 14C22.6569 15.6569 22.6569 18.3431 21 20L18 23" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M22 13L17 18C15.3431 19.6569 12.6569 19.6569 11 18C9.34315 16.3431 9.34315 13.6569 11 12L14 9" stroke="#4A7BA0" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight leading-none">BN2 WORKFORCE</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-none mt-space-1">BN2 SMART GROUP</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-space-4 flex flex-col gap-space-4">
+          <details open class="group">
+            <summary class="flex items-center justify-between px-space-2 py-space-1 cursor-pointer list-none text-light-on-surface-variant hover:text-light-on-surface rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Lifecycle &amp; HR</span>
+              <span class="material-symbols-outlined text-body-lg transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="mt-space-1 flex flex-col gap-space-1">
+              <li><a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span data-design-text-token="body-md" class="font-body text-body-md">Overview</span></a></li>
+              <li><a href="../employee-directory/EmployeeDirectory.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span><span data-design-text-token="body-md" class="font-body text-body-md">Employees</span></a></li>
+              <li><a href="../onboarding-management/OnboardingManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span><span data-design-text-token="body-md" class="font-body text-body-md">Onboarding</span></a></li>
+              <li>
+                <a href="../offboarding-management/OffboardingManagement.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded bg-bn2-yellow-container text-on-bn2-yellow-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person_remove</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Offboarding</span>
+                </a>
+              </li>
+              <li><a href="../asset-management/AssetManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">devices</span><span data-design-text-token="body-md" class="font-body text-body-md">Assets</span></a></li>
+              <li><a href="../identity-access/IdentityAccessManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span><span data-design-text-token="body-md" class="font-body text-body-md">Identity &amp; Access</span></a></li>
+            </ul>
+          </details>
+        </nav>
+      </div>
+
+      <div class="p-space-4 border-t border-light-outline-variant">
+        <div class="flex items-center gap-space-3 px-space-2 py-space-2 rounded bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEgod9w5GaGrT4NyWLcFqzH8CwB6VbW1SeeI-KyzzqilpGD05Na7iNDghzWY7BPPyd3Qp_epGDRAItbe7I4N4XKhSIR0eY7lYC4rBH2pRj6NgAf3Iw91-X4V7Pk5XEv_S5TFnRG3MnN9hKCJmasUNOIrGVyjHRq1Vpxwh8qtrAJyfHbB5tpGte2A94MiweOYxDtrnF4qLRukL1ktLPudISV4qqpB4lZixTiCF3BlmM2zStEB_t" alt="Claire Dubois" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Claire Dubois</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">HR Director</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-space-6 flex items-center justify-between gap-space-4 sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-space-2 text-body-sm min-w-0">
+          <a href="../offboarding-management/OffboardingManagement.html" class="inline-flex items-center gap-space-1 text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-space-1">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            <span>Back to Offboarding</span>
+          </a>
+          <span class="material-symbols-outlined text-body-md text-light-outline shrink-0" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-md text-light-on-surface truncate">Lucas Moreau (BN2-0031)</span>
+        </nav>
+        <div class="flex items-center gap-space-3 shrink-0">
+          <span class="px-space-3 py-space-1 rounded-full bg-warning-container text-on-warning-container text-label-sm whitespace-nowrap">Exit Scheduled · 31 Dec</span>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEgod9w5GaGrT4NyWLcFqzH8CwB6VbW1SeeI-KyzzqilpGD05Na7iNDghzWY7BPPyd3Qp_epGDRAItbe7I4N4XKhSIR0eY7lYC4rBH2pRj6NgAf3Iw91-X4V7Pk5XEv_S5TFnRG3MnN9hKCJmasUNOIrGVyjHRq1Vpxwh8qtrAJyfHbB5tpGte2A94MiweOYxDtrnF4qLRukL1ktLPudISV4qqpB4lZixTiCF3BlmM2zStEB_t" alt="Claire Dubois" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+        </div>
+      </header>
+
+      <main class="flex-1 p-space-6 lg:p-space-8 flex flex-col gap-space-6 max-w-[1440px] w-full mx-auto">
+        <!-- Departure Dossier Header -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-space-6">
+          <div class="flex items-start sm:items-center gap-space-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQtoNATxs4GHkKMPE9t0HiQ0eiRLqX6T5O0vgLdy-p1g0amLJpdH9L5JkOGyhSZV9ViR1IwORqD6JbWfBQM1aVnu8y5PY0xdAYZkZ18JncWRBY-JyC0lY98-M91agRz98XgYUpXHcJAazL5BF2ZcwDmz9x0TPaaq-pPhhUYlCHe6iXHJ3SMfnbGr3l4aYxinJYw_qfF7emnezkQG5u61SuXq57j-sTGEYTwOkGxzEG0hYta-4" alt="Lucas Moreau" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-space-1">
+              <div class="flex flex-wrap items-center gap-space-2">
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-headline-md text-light-on-surface">Lucas Moreau</h1>
+                <span class="px-space-2 py-space-1 rounded bg-light-surface-container-low text-light-on-surface-variant text-label-sm font-mono">BN2-0031</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Senior Cloud Architect · Engineering · France Hub (Hybrid)</p>
+              <div class="flex flex-wrap items-center gap-space-4 text-body-sm text-light-on-surface-variant mt-space-1">
+                <span>Last working day: <strong class="text-light-on-surface font-medium">31 Dec 2025</strong></span>
+                <span>Reason: <strong class="text-light-on-surface font-medium">Voluntary Resignation</strong></span>
+                <span>Handover lead: <strong class="text-light-on-surface font-medium">Youssef El Mansouri</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-space-3 shrink-0">
+            <a href="../identity-access/IdentityAccessManagement.html" class="inline-flex items-center justify-center gap-space-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-space-5 py-space-2 hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span>Revoke SSO now</span>
+            </a>
+            <button type="button" class="inline-flex items-center justify-center gap-space-2 rounded-full bg-bn2-yellow text-on-bn2-yellow px-space-6 py-space-2 hover:bg-bn2-yellow-400 font-label text-label-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">archive</span>
+              <span>Seal &amp; archive dossier</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Clearance Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-4">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-5 shadow-sm">
+            <p class="text-label-md text-light-on-surface-variant">Knowledge handover</p>
+            <p class="text-headline-sm font-headline text-success mt-space-1">Completed</p>
+            <p class="text-body-sm text-light-on-surface-variant mt-space-1">Signed off by Youssef El Mansouri</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-5 shadow-sm">
+            <p class="text-label-md text-light-on-surface-variant">Hardware return</p>
+            <p class="text-headline-sm font-headline text-light-on-surface mt-space-1 tabular-nums">2 / 3 items</p>
+            <p class="text-body-sm text-light-on-surface-variant mt-space-1">MacBook Pro in transit (DHL)</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-5 shadow-sm">
+            <p class="text-label-md text-light-on-surface-variant">Identity revocation</p>
+            <p class="text-headline-sm font-headline text-light-on-surface mt-space-1">Scheduled</p>
+            <p class="text-body-sm text-light-on-surface-variant mt-space-1">Auto-kill at 18:00 CET · 31 Dec</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-5 shadow-sm">
+            <p class="text-label-md text-light-on-surface-variant">Final payroll &amp; STC</p>
+            <p class="text-headline-sm font-headline text-success mt-space-1">Approved</p>
+            <p class="text-body-sm text-light-on-surface-variant mt-space-1">Includes 4.5 unused leave days</p>
+          </article>
+        </section>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-space-6">
+          <!-- Left 2 Columns: Equipment Return & Exit Checklist -->
+          <section class="xl:col-span-2 flex flex-col gap-space-6">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto shadow-sm">
+              <div class="px-space-6 py-space-4 border-b border-light-outline-variant flex items-center justify-between gap-space-4">
+                <h2 class="font-title text-title-md text-light-on-surface">Equipment Return Tracking</h2>
+                <a href="../asset-management/AssetManagement.html" class="text-label-md text-light-primary hover:underline whitespace-nowrap">Open Asset Inventory</a>
+              </div>
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Asset</th>
+                    <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Serial / ID</th>
+                    <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Return Method</th>
+                    <th scope="col" class="px-space-4 py-space-3 text-label-md text-light-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant text-body-sm">
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-space-4 py-space-3 font-medium text-light-on-surface">MacBook Pro 16&#34; M2 Max</td>
+                    <td class="px-space-4 py-space-3 font-mono text-light-on-surface-variant">C02XM9L · #A-031</td>
+                    <td class="px-space-4 py-space-3 text-light-on-surface-variant">Courier #DHL-88412</td>
+                    <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-bn2-yellow-container text-on-bn2-yellow-container text-label-sm whitespace-nowrap">In Transit</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-space-4 py-space-3 font-medium text-light-on-surface">YubiKey 5C Hardware Token</td>
+                    <td class="px-space-4 py-space-3 font-mono text-light-on-surface-variant">YK-44019</td>
+                    <td class="px-space-4 py-space-3 text-light-on-surface-variant">Paris Office Drop-off</td>
+                    <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Returned &amp; Wiped</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-space-4 py-space-3 font-medium text-light-on-surface">Paris HQ Access Badge</td>
+                    <td class="px-space-4 py-space-3 font-mono text-light-on-surface-variant">PAR-0031</td>
+                    <td class="px-space-4 py-space-3 text-light-on-surface-variant">Reception Desk</td>
+                    <td class="px-space-4 py-space-3"><span class="px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Deactivated</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col gap-space-3">
+              <h2 class="font-title text-title-md text-light-on-surface">Knowledge Handover Notes</h2>
+              <p class="text-body-md text-light-on-surface-variant">All Terraform production modules, AWS EKS cluster runbooks, and incident escalation playbooks have been documented in Notion and transferred to Youssef El Mansouri. Service account credentials rotated on 28 Dec 2025.</p>
+              <div class="flex flex-wrap items-center gap-space-3 pt-space-2 text-body-sm text-light-on-surface-variant">
+                <span>Exit interview completed: <strong class="text-light-on-surface">29 Dec 2025</strong> (Claire Dubois)</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Column: SSO Revocation & Archive Status -->
+          <aside class="flex flex-col gap-space-6">
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col gap-space-4">
+              <h2 class="font-title text-title-md text-light-on-surface">Access Revocation Matrix</h2>
+              <ul class="flex flex-col gap-space-3 text-body-sm">
+                <li class="flex items-center justify-between py-space-2 border-b border-light-outline-variant">
+                  <span>AWS Production IAM</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-error-container text-on-error-container text-label-sm whitespace-nowrap">Revoked</span>
+                </li>
+                <li class="flex items-center justify-between py-space-2 border-b border-light-outline-variant">
+                  <span>GitHub Enterprise</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-error-container text-on-error-container text-label-sm whitespace-nowrap">Revoked</span>
+                </li>
+                <li class="flex items-center justify-between py-space-2 border-b border-light-outline-variant">
+                  <span>Google Workspace</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-warning-container text-on-warning-container text-label-sm whitespace-nowrap">Auto 31 Dec</span>
+                </li>
+                <li class="flex items-center justify-between py-space-2">
+                  <span>Alumni Portal Read-Only</span>
+                  <span class="px-space-2 py-space-1 rounded-full bg-bn2-blue-100 text-light-on-secondary-container text-label-sm whitespace-nowrap">Enabled 90d</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-space-6 shadow-sm flex flex-col gap-space-3">
+              <h2 class="font-title text-title-md text-light-on-surface">Legal &amp; Historical Archive</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Once sealed, all contracts, payslips, and exit records are retained in immutable compliance storage for 5 years per French labor law.</p>
+              <a href="../audit-logs/AuditLogs.html" class="text-label-md text-light-primary hover:underline whitespace-nowrap">View offboarding audit trail</a>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
